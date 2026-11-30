@@ -13,13 +13,11 @@ on:
     paths:
       - 'site/**'
       - 'README.md'
-      - 'CHANGELOG.md'
       - '.github/workflows/deploy-pages.yaml'
   pull_request:
     paths:
       - 'site/**'
       - 'README.md'
-      - 'CHANGELOG.md'
       - '.github/workflows/deploy-pages.yaml'
   workflow_dispatch:
 
