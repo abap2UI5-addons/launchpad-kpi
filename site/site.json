@@ -1,5 +1,5 @@
 {
-  "repo": "launchpad-kpi",
+  "repo": "connector-launchpad-kpi",
   "title": "Launchpad KPI",
   "description": "Show KPIs of your apps on Fiori Launchpad tiles.",
   "branch": "standard"

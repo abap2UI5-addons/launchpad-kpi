@@ -3,10 +3,10 @@
 [![abap2UI5-addons](https://img.shields.io/badge/abap2UI5--addons-connector-1873b4)](https://github.com/abap2UI5-addons)
 [![ABAP](https://img.shields.io/badge/ABAP-Standard%20%E2%89%A5%207.50-blue)](#installation)
 [![abap2UI5](https://img.shields.io/badge/requires-abap2UI5-blue)](https://github.com/abap2UI5/abap2UI5)
-[![License](https://img.shields.io/github/license/abap2UI5-addons/launchpad-kpi)](LICENSE)
+[![License](https://img.shields.io/github/license/abap2UI5-addons/connector-launchpad-kpi)](LICENSE)
 <br>
-[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/launchpad-kpi/ci.yaml?branch=standard&label=CI)](https://github.com/abap2UI5-addons/launchpad-kpi/actions/workflows/ci.yaml)
-[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/launchpad-kpi/ci-702.yaml?branch=standard&label=ABAP%207.02)](https://github.com/abap2UI5-addons/launchpad-kpi/actions/workflows/ci-702.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-launchpad-kpi/ci.yaml?branch=standard&label=CI)](https://github.com/abap2UI5-addons/connector-launchpad-kpi/actions/workflows/ci.yaml)
+[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-launchpad-kpi/ci-702.yaml?branch=standard&label=ABAP%207.02)](https://github.com/abap2UI5-addons/connector-launchpad-kpi/actions/workflows/ci-702.yaml)
 
 **Send KPIs of your abap2UI5 apps to the SAP Fiori Launchpad.** Implement a
 single interface with a single method that returns the KPI value, and the
@@ -14,7 +14,7 @@ OData service `Z2UI5_PROXY_KPI_SRV` of this repository hands it to a launchpad
 tile. For developers who want their abap2UI5 apps to show a live number on
 the launchpad.
 
-> Part of [abap2UI5-addons](https://github.com/abap2UI5-addons) - addons and apps for [abap2UI5](https://github.com/abap2UI5/abap2UI5), installed with [abapGit](https://abapgit.org). Documentation: [abap2ui5-addons.github.io/launchpad-kpi](https://abap2ui5-addons.github.io/launchpad-kpi/).
+> Part of [abap2UI5-addons](https://github.com/abap2UI5-addons) - addons and apps for [abap2UI5](https://github.com/abap2UI5/abap2UI5), installed with [abapGit](https://abapgit.org). Documentation: [abap2ui5-addons.github.io/connector-launchpad-kpi](https://abap2ui5-addons.github.io/connector-launchpad-kpi/).
 
 ## Why
 
