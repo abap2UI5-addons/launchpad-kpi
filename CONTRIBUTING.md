@@ -20,6 +20,7 @@ green run locally is a green run there.
 | --- | --- |
 | `npm run lint` | abaplint over `src/`, resolved against the abap2UI5 core |
 | `npm run check:702` | the 7.02 downport: a scratch copy of `src/` in `build/702`, downported and linted with `.github/abaplint/abap_702.jsonc` (`.github/scripts/check-702.sh`) - `src/` is never rewritten |
+| `npm run check:abap2ui5` | the abap2UI5-linter (`abap2ui5lint.jsonc`): what is used from abap2UI5 is released API - every class, no render gate, with the one generated finding of `abap2ui5lint-baseline.json` |
 
 The OData service and its generated classes cannot be checked without a system. Say in the pull request whether the change was tried on a launchpad tile.
 
