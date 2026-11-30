@@ -49,18 +49,35 @@ The [Guide](/guide) has every step.
 
 ## A first app
 
+Implement the interface `z2ui5_if_lp_kpi` in your app and return the KPI from `count`:
+
 ```abap
-INTERFACE z2ui5_if_lp_kpi
-  PUBLIC.
+CLASS zcl_my_app DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
 
-  METHODS count
-    IMPORTING
-      filter        TYPE string
-    RETURNING
-      VALUE(result) TYPE i.
+  PUBLIC SECTION.
+    INTERFACES z2ui5_if_lp_kpi.
+    INTERFACES z2ui5_if_app.
 
-ENDINTERFACE.
+ENDCLASS.
+
+CLASS zcl_my_app IMPLEMENTATION.
+
+  METHOD z2ui5_if_lp_kpi~count.
+    "kpi calculation....
+    result = 10.
+  ENDMETHOD.
+
+  METHOD z2ui5_if_app~main.
+    "abap2UI5 app logic here...
+  ENDMETHOD.
+
+ENDCLASS.
 ```
+
+The tile then reads .../sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'zcl_my_app'.
 
 ## Links
 
