@@ -13,7 +13,7 @@ hero:
       link: /guide
     - theme: alt
       text: GitHub
-      link: https://github.com/abap2UI5-addons/launchpad-kpi
+      link: https://github.com/abap2UI5-addons/connector-launchpad-kpi
     - theme: alt
       text: All addons
       link: https://abap2ui5-addons.github.io/
@@ -38,7 +38,7 @@ A connector that lets an abap2UI5 app show a live number on a SAP Fiori Launchpa
 
 ## Installation
 
-With [abapGit](https://abapgit.org), from [the repository](https://github.com/abap2UI5-addons/launchpad-kpi):
+With [abapGit](https://abapgit.org), from [the repository](https://github.com/abap2UI5-addons/connector-launchpad-kpi):
 
 - Install with abapGit in this order: abap2UI5, then this repository from branch standard
 - Brings the interface Z2UI5_IF_LP_KPI, the sample Z2UI5_CL_LP_KPI_HELLO_WORLD and the OData service Z2UI5_PROXY_KPI_SRV
@@ -65,4 +65,4 @@ ENDINTERFACE.
 ## Links
 
 - [abap2UI5](https://github.com/abap2UI5/abap2UI5)
-- [The repository](https://github.com/abap2UI5-addons/launchpad-kpi) - issues and pull requests welcome
+- [The repository](https://github.com/abap2UI5-addons/connector-launchpad-kpi) - issues and pull requests welcome
