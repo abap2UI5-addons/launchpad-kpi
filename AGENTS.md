@@ -13,7 +13,6 @@ and this file in step.
 | `src/z2ui5_if_lp_kpi.intf.abap` | The one interface an app implements - its contract, never change the signature of `count( )` |
 | `src/z2ui5_cl_lp_kpi_hello_world.clas.abap` | The sample app with a KPI |
 | `src/01/` | The Gateway project `Z2UI5_PROXY_KPI` (IWPR), its model and service (IWMO, IWOM, IWSV, IWSG) and the generated classes `Z2UI5_CL_LP_KPI_MPC(_EXT)` / `_DPC(_EXT)` |
-| `site/` | The documentation site (VitePress) - https://abap2ui5-addons.github.io/connector-launchpad-kpi/ |
 
 The default branch is **`standard`**, not `main`; `702` is downported from it
 on every push (`ci-702.yaml`).
@@ -44,7 +43,6 @@ on every push (`ci-702.yaml`).
 ```sh
 npm ci
 npm run check   # abaplint, the 7.02 downport and the abap2UI5-linter, what CI runs
-npm run site    # the documentation site into build/site
 ```
 
 ## CI
@@ -70,9 +68,6 @@ from `standard`:
   (`.github/abaplint/abap_702.jsonc`). Never commit to `702` by hand.
 * `bump-deps` (monthly; the template pin moves only with the `DEPS_TOKEN`
   secret).
-* `deploy-pages` - the template's `addon-pages.yaml` (since ci-v1.1.0) with
-  `branch: standard`: a pull request builds the site, a push to `standard`
-  deploys it.
 
 No ABAP Cloud lint (Gateway, above), no unit tests, no rename, no
 `.github/deps.json`.
