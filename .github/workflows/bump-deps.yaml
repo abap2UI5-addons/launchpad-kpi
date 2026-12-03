@@ -25,8 +25,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: abap2UI5-addons/rap-ext/.github/workflows/addon-bump-deps.yaml@d599eb227a476d120b473ae3b707fe983ab3e441 # ci-v1.1.0
+    uses: abap2UI5-addons/rap-runtime/.github/workflows/addon-bump-deps.yaml@d599eb227a476d120b473ae3b707fe983ab3e441 # ci-v1.1.0
     with:
-      repository: abap2UI5-addons/connector-launchpad-kpi
+      repository: abap2UI5-addons/launchpad-kpi
     secrets:
       DEPS_TOKEN: ${{ secrets.DEPS_TOKEN }}
