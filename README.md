@@ -3,10 +3,10 @@
 [![abap2UI5-addons](https://img.shields.io/badge/abap2UI5--addons-connector-1873b4)](https://github.com/abap2UI5-addons)
 [![ABAP](https://img.shields.io/badge/ABAP-Standard%20%E2%89%A5%207.50-blue)](#installation)
 [![abap2UI5](https://img.shields.io/badge/requires-abap2UI5-blue)](https://github.com/abap2UI5/abap2UI5)
-[![License](https://img.shields.io/github/license/abap2UI5-addons/connector-launchpad-kpi)](LICENSE)
+[![License](https://img.shields.io/github/license/abap2UI5-addons/launchpad-kpi)](LICENSE)
 <br>
-[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-launchpad-kpi/ci.yaml?branch=standard&label=CI)](https://github.com/abap2UI5-addons/connector-launchpad-kpi/actions/workflows/ci.yaml)
-[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/connector-launchpad-kpi/ci-702.yaml?branch=standard&label=ABAP%207.02)](https://github.com/abap2UI5-addons/connector-launchpad-kpi/actions/workflows/ci-702.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/launchpad-kpi/ci.yaml?branch=standard&label=CI)](https://github.com/abap2UI5-addons/launchpad-kpi/actions/workflows/ci.yaml)
+[![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/launchpad-kpi/ci-702.yaml?branch=standard&label=ABAP%207.02)](https://github.com/abap2UI5-addons/launchpad-kpi/actions/workflows/ci-702.yaml)
 
 **Send KPIs of your abap2UI5 apps to the SAP Fiori Launchpad.** Implement a
 single interface with a single method that returns the KPI value, and the
