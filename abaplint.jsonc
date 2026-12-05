@@ -108,7 +108,9 @@
       "insertTextpool": true,
       "kernelCall": true,
       "severity": "Error",
-      "systemCall": true
+      "systemCall": true,
+      "editorCallForReport": true,
+      "ignoreRAPQueryProvider": true
     },
     "db_operation_in_loop": true,
     "description_empty": true,
@@ -127,7 +129,8 @@
       "at": true,
       "try": true,
       "when": false,
-      "catch": true
+      "catch": true,
+      "loopAllowIfSubrc": true
     },
     "exit_or_check": true,
     "expand_macros": true,
@@ -183,7 +186,8 @@
       "exclude": [],
       "ignoreTestClasses": true,
       "severity": "Error",
-      "statements": 50
+      "statements": 50,
+      "checkFunctionModules": true
     },
     "method_overwrites_builtin": {
       "exclude": [],
@@ -227,7 +231,8 @@
     "preferred_parameter_ignored": true,
     "prefix_is_current_class": {
       "exclude": [],
-      "severity": "Warning"
+      "severity": "Error",
+      "omitMeInstanceCalls": true
     },
     "reduce_procedural_code": true,
     "reduce_string_templates": true,
@@ -246,7 +251,8 @@
     "selection_screen_naming": true,
     "sequential_blank": {
       "exclude": [],
-      "severity": "Warning"
+      "severity": "Error",
+      "lines": 4
     },
     "short_case": true,
     "sicf_consistency": true,
@@ -331,7 +337,9 @@
       ]
     },
     "inline_packed_computation": true,
-    "is_assigned_in_loop": true,
+    "is_assigned_in_loop": {
+      "severity": "Error"
+    },
     "no_mandt_in_database_operations": true,
     "object_naming": {
       "severity": "Error",
@@ -362,10 +370,54 @@
     "smim_consistency": true,
     "sort_empty_key": true,
     // added 2026-11 with its finding fixed
-    "subrc_after_assign": true,
+    "subrc_after_assign": {
+      "severity": "Error"
+    },
     // added 2026-11: newer abaplint rules that report nothing here
     "abapdoc_short_link": true,
     "boolean_flag_via_if": true,
-    "cast_via_generic_reference": true
+    "cast_via_generic_reference": true,
+    // Correctness rules abap2UI5 runs on its own code, added 2026-12 where they
+    // report nothing here (abaplint 2.120.125: 0 findings). The ones whose default
+    // severity is Warning are written as errors: a Warning never fails the run
+    "character_field_literal_blanks": {
+      "severity": "Error",
+      "searchPattern": true,
+      "concatenation": true
+    },
+    "field_symbol_never_assigned": true,
+    "inline_generic_source": true,
+    "loop_target_misuse": true,
+    "sequential_read_sorted": {
+      "severity": "Error"
+    },
+    "sort_required": {
+      "severity": "Error",
+      "binarySearch": true,
+      "adjacentDuplicates": true
+    },
+    "stale_subrc": {
+      "severity": "Error"
+    },
+    "suspicious_loop": {
+      "severity": "Error",
+      "unchangedCondition": true
+    },
+    "unit_test_assertions": {
+      "severity": "Error",
+      "cannotFail": true,
+      "assertStatement": true
+    },
+    "unhandled_classic_exception": {
+      "severity": "Error",
+      "missingOthers": true,
+      "missingExceptions": true,
+      "allowLiteralArguments": true,
+      "missingErrorMessage": false
+    },
+    "dynamic_where_empty": true,
+    "alias_never_reassigned": true,
+    "copy_chain": true,
+    "unnecessary_copy": true
   }
 }
