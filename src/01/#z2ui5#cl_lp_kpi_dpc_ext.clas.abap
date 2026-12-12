@@ -1,6 +1,6 @@
-CLASS z2ui5_cl_lp_kpi_dpc_ext DEFINITION
+CLASS /z2ui5/cl_lp_kpi_dpc_ext DEFINITION
   PUBLIC
-  INHERITING FROM z2ui5_cl_lp_kpi_dpc
+  INHERITING FROM /z2ui5/cl_lp_kpi_dpc
   CREATE PUBLIC .
 
   PUBLIC SECTION.
@@ -59,11 +59,11 @@ ENDCLASS.
 
 
 
-CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_dpc_ext IMPLEMENTATION.
 
   METHOD /iwbep/if_mgw_appl_srv_runtime~get_entityset.
 
-    DATA lt_result TYPE z2ui5_cl_lp_kpi_mpc=>tt_entity.
+    DATA lt_result TYPE /z2ui5/cl_lp_kpi_mpc=>tt_entity.
     DATA lx_error TYPE REF TO /iwbep/cx_mgw_busi_exception.
     DATA lx_root TYPE REF TO cx_root.
     DATA lv_classname TYPE string.
@@ -99,7 +99,7 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
     " only once the runtime got that far - this way no other class is ever
     " instantiated. A class that does not exist or does not implement the
     " interface is answered with an error, not with a dump.
-    DATA li_proxy_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    DATA li_proxy_kpi TYPE REF TO /z2ui5/if_lp_kpi.
     IF implements_kpi( lv_classname ) = abap_false.
       lx_error = bad_request( |No class { lv_classname } that implements the KPI interface.| ).
       RAISE EXCEPTION lx_error.
@@ -173,7 +173,7 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
 
   METHOD implements_kpi.
 
-    DATA li_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    DATA li_kpi TYPE REF TO /z2ui5/if_lp_kpi.
     DATA lv_intf TYPE abap_intfname.
     DATA lo_type TYPE REF TO cl_abap_typedescr.
     DATA lo_class TYPE REF TO cl_abap_classdescr.

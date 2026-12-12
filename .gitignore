@@ -1,7 +1,0 @@
-node_modules/
-build/
-
-# the shared CI template (rap-runtime .github/ci/README.md): its scripts and the
-# sibling checkouts of pin-deps.mjs
-.deps/
-.ci-template/
