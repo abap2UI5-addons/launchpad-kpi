@@ -1,4 +1,4 @@
-INTERFACE z2ui5_if_lp_kpi
+INTERFACE /z2ui5/if_lp_kpi
   PUBLIC.
 
   METHODS count

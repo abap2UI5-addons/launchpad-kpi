@@ -1,6 +1,6 @@
-CLASS z2ui5_cl_lp_kpi_mpc_ext DEFINITION
+CLASS /z2ui5/cl_lp_kpi_mpc_ext DEFINITION
   PUBLIC
-  INHERITING FROM z2ui5_cl_lp_kpi_mpc
+  INHERITING FROM /z2ui5/cl_lp_kpi_mpc
   CREATE PUBLIC .
 
   PUBLIC SECTION.
@@ -25,7 +25,7 @@ ENDCLASS.
 
 
 
-CLASS z2ui5_cl_lp_kpi_mpc_ext IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_mpc_ext IMPLEMENTATION.
 
   METHOD define.
 

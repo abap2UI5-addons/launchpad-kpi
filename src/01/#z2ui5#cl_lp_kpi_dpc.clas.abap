@@ -1,4 +1,4 @@
-class Z2UI5_CL_LP_KPI_DPC definition
+class /z2ui5/cl_lp_kpi_dpc definition
   public
   inheriting from /IWBEP/CL_MGW_PUSH_ABS_DATA
   abstract
@@ -30,7 +30,7 @@ ENDCLASS.
 
 
 
-CLASS Z2UI5_CL_LP_KPI_DPC IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_dpc IMPLEMENTATION.
 
 
   method /IWBEP/IF_SB_DPC_COMM_SERVICES~COMMIT_WORK.

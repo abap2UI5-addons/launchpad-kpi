@@ -1,21 +1,21 @@
-CLASS z2ui5_cl_lp_kpi_hello_world DEFINITION
+CLASS /z2ui5/cl_lp_kpi_hello_world DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC .
 
   PUBLIC SECTION.
 
-    INTERFACES z2ui5_if_lp_kpi.
+    INTERFACES /z2ui5/if_lp_kpi.
   PROTECTED SECTION.
   PRIVATE SECTION.
 ENDCLASS.
 
 
 
-CLASS z2ui5_cl_lp_kpi_hello_world IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_hello_world IMPLEMENTATION.
 
 
-  METHOD z2ui5_if_lp_kpi~count.
+  METHOD /z2ui5/if_lp_kpi~count.
         DATA lr_val TYPE REF TO data.
         FIELD-SYMBOLS <prop1> TYPE any.
 

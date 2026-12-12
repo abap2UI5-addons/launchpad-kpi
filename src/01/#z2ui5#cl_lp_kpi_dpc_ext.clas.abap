@@ -1,6 +1,6 @@
-CLASS z2ui5_cl_lp_kpi_dpc_ext DEFINITION
+CLASS /z2ui5/cl_lp_kpi_dpc_ext DEFINITION
   PUBLIC
-  INHERITING FROM z2ui5_cl_lp_kpi_dpc
+  INHERITING FROM /z2ui5/cl_lp_kpi_dpc
   CREATE PUBLIC .
 
   PUBLIC SECTION.
@@ -59,11 +59,11 @@ ENDCLASS.
 
 
 
-CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_dpc_ext IMPLEMENTATION.
 
   METHOD /iwbep/if_mgw_appl_srv_runtime~get_entityset.
 
-    DATA lt_result TYPE z2ui5_cl_lp_kpi_mpc=>tt_entity.
+    DATA lt_result TYPE /z2ui5/cl_lp_kpi_mpc=>tt_entity.
     DATA lx_error TYPE REF TO /iwbep/cx_mgw_busi_exception.
     DATA lx_root TYPE REF TO cx_root.
     DATA lv_classname TYPE string.
@@ -78,10 +78,10 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
     DATA temp1 LIKE LINE OF lt_filter_cond.
     DATA lr_cond LIKE REF TO temp1.
       DATA lr_option TYPE REF TO /iwbep/if_mgw_req_filter=>ty_s_cod_select_option.
-    DATA li_proxy_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    DATA li_proxy_kpi TYPE REF TO /z2ui5/if_lp_kpi.
         DATA lv_count TYPE i.
     DATA lv_build_rows TYPE abap_bool.
-        DATA temp2 TYPE z2ui5_cl_lp_kpi_mpc=>ts_entity.
+        DATA temp2 TYPE /z2ui5/cl_lp_kpi_mpc=>ts_entity.
     lt_filter_cond = io_tech_request_context->get_filter( )->get_filter_select_options( ).
     LOOP AT lt_filter_cond REFERENCE INTO lr_cond.
       READ TABLE lr_cond->select_options REFERENCE INTO lr_option INDEX 1.
@@ -181,7 +181,7 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
 
   METHOD implements_kpi.
 
-    DATA li_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    DATA li_kpi TYPE REF TO /z2ui5/if_lp_kpi.
     DATA lv_intf TYPE abap_intfname.
     DATA lo_type TYPE REF TO cl_abap_typedescr.
     DATA lo_class TYPE REF TO cl_abap_classdescr.
