@@ -30,5 +30,11 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "config": {
+    "renameLiteralsRewrite": "the model provider class SEGW generates names its model and its structures in literals (set_schema_namespace, bind_structure)",
+    "renameLiterals": {
+      "Z2UI5_PROXY_KPI_SRV": "the schema namespace SEGW writes into the model (set_schema_namespace): text in $metadata that no request addresses - the service itself is renamed"
+    }
   }
 }

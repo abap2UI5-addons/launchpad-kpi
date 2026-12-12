@@ -32,6 +32,18 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext DEFINITION
       CHANGING
         response   TYPE any.
 
+    "! Whether the class exists and implements z2ui5_if_lp_kpi. The
+    "! interface's name comes from a typed reference, not from a literal:
+    "! the rename to /Z2UI5/ rewrites the one, never the other. The class is
+    "! asked for its interfaces rather than the interface for
+    "! applies_to_class( ): the 702 branch of abap2UI5 compiles against
+    "! open-abap-core, which has the table but not the method.
+    METHODS implements_kpi
+      IMPORTING
+        classname     TYPE string
+      RETURNING
+        VALUE(result) TYPE abap_bool.
+
     "! An error is answered as an OData error (HTTP 400) and never as an
     "! entity set: a pseudo row would make $count answer 1, and the
     "! launchpad tile would show that 1 as if it were the KPI. Returned and
@@ -87,20 +99,12 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
     " only once the runtime got that far - this way no other class is ever
     " instantiated. A class that does not exist or does not implement the
     " interface is answered with an error, not with a dump.
-    DATA(lo_kpi_intf) = CAST cl_abap_intfdescr( cl_abap_typedescr=>describe_by_name( `Z2UI5_IF_LP_KPI` ) ).
-    DATA lo_type TYPE REF TO cl_abap_typedescr.
-    cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = lv_classname
-                                         RECEIVING  p_descr_ref    = lo_type
-                                         EXCEPTIONS type_not_found = 1
-                                                    OTHERS         = 2 ).
-    IF    sy-subrc <> 0
-       OR lo_type->kind <> cl_abap_typedescr=>kind_class
-       OR lo_kpi_intf->applies_to_class( lv_classname ) = abap_false.
-      lx_error = bad_request( |No class { lv_classname } that implements Z2UI5_IF_LP_KPI.| ).
+    DATA li_proxy_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    IF implements_kpi( lv_classname ) = abap_false.
+      lx_error = bad_request( |No class { lv_classname } that implements the KPI interface.| ).
       RAISE EXCEPTION lx_error.
     ENDIF.
 
-    DATA li_proxy_kpi TYPE REF TO z2ui5_if_lp_kpi.
     TRY.
         CREATE OBJECT li_proxy_kpi TYPE (lv_classname).
       CATCH cx_sy_create_object_error cx_sy_move_cast_error INTO lx_root.
@@ -163,6 +167,28 @@ CLASS z2ui5_cl_lp_kpi_dpc_ext IMPLEMENTATION.
     IF count > c_rows_max.
       build_rows = abap_false.
     ENDIF.
+
+  ENDMETHOD.
+
+
+  METHOD implements_kpi.
+
+    DATA li_kpi TYPE REF TO z2ui5_if_lp_kpi.
+    DATA lv_intf TYPE abap_intfname.
+    DATA lo_type TYPE REF TO cl_abap_typedescr.
+    DATA lo_class TYPE REF TO cl_abap_classdescr.
+
+    lv_intf = CAST cl_abap_refdescr( cl_abap_typedescr=>describe_by_data( li_kpi )
+                                     )->get_referenced_type( )->get_relative_name( ).
+    cl_abap_typedescr=>describe_by_name( EXPORTING  p_name         = classname
+                                         RECEIVING  p_descr_ref    = lo_type
+                                         EXCEPTIONS type_not_found = 1
+                                                    OTHERS         = 2 ).
+    IF sy-subrc <> 0 OR lo_type->kind <> cl_abap_typedescr=>kind_class.
+      RETURN.
+    ENDIF.
+    lo_class ?= lo_type.
+    result = xsdbool( line_exists( lo_class->interfaces[ name = lv_intf ] ) ).
 
   ENDMETHOD.
 
