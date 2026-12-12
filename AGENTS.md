@@ -35,8 +35,15 @@ on every push (`ci-702.yaml`).
   transpiler cannot build the SEGW
   classes (their super classes are void) - abap2UI5's backlog
   `transpiler-void-superclass`.
-- **No namespace rename.** abaplint cannot rename the Gateway objects
-  (abap2UI5's backlog `abap2ui5-addon-rename-gaps`).
+- **The /Z2UI5/ variants.** `build-namespace` renames every object to
+  `/z2ui5/` with abap2UI5's shared `rename.mjs` (fetched from abap2UI5's
+  `main`), the Gateway project, model and service with their
+  registrations included (@abaplint/cli 2.120.144). The generated model
+  provider names its structures in literals (`bind_structure`), so
+  `config.renameLiteralsRewrite` in `package.json` lets abaplint rewrite
+  literals as well; the schema namespace `Z2UI5_PROXY_KPI_SRV` stays
+  (`config.renameLiterals`). Hand-written code names no object in a
+  literal: `implements_kpi` takes the interface from a typed reference.
 
 ## Commands
 
@@ -66,10 +73,13 @@ from `standard`:
 * `ci-702` - on every push to `standard` `npm run auto_downport`, a
   force-push to the branch `702`, then abaplint on that branch
   (`.github/abaplint/abap_702.jsonc`). Never commit to `702` by hand.
+* `build-namespace` - on every push to `standard` and after every
+  `ci-702`: the `/Z2UI5/` variants `standard-#z2ui5#` (from `standard`) and
+  `702-#z2ui5#` (from `702`). Never commit to those branches by hand.
 * `bump-deps` (monthly; the template pin moves only with the `DEPS_TOKEN`
   secret).
 
-No ABAP Cloud lint (Gateway, above), no unit tests, no rename, no
+No ABAP Cloud lint (Gateway, above), no unit tests, no `npm run rename`, no
 `.github/deps.json`.
 
 English for code, comments, commit messages and pull requests. The wider
