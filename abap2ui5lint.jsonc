@@ -20,5 +20,17 @@
   // fails normally, and the entry fails as stale once the finding is gone.
   "baseline": "abap2ui5lint-baseline.json",
 
-  "failOn": "warning"
+  "failOn": "warning",
+
+  // Opt-in rules of the linter, on since 2026-12-12 (0.13.2) where they report
+  // nothing here: a list bound to a table seeded past the model's 100-entry
+  // size limit, a timer tick that sets state from a value that differs on
+  // every call, a raw view whose indentation does not follow its tree
+  // - and chain-house-layout, the builder-chain layout of abap2UI5 (`--fix` applies it)
+  "rules": {
+    "bound-aggregation-over-size-limit": "error",
+    "timer-tick-changes-state": "error",
+    "xml-indentation": { "severity": "warning" },
+    "chain-house-layout": { "severity": "warning" }
+  }
 }

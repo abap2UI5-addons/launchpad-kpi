@@ -418,6 +418,27 @@
     "dynamic_where_empty": true,
     "alias_never_reassigned": true,
     "copy_chain": true,
-    "unnecessary_copy": true
+    "unnecessary_copy": true,
+    // rules abap2UI5 runs on its own code that report nothing here, switched on
+    // 2026-12-12 with @abaplint/cli 2.120.144. Those whose default
+    // severity is Warning are written as errors
+    "abapdoc_empty": true,
+    "bdef_check_syntax": true,
+    "bdef_parser_error": true,
+    "cds_check_syntax": true,
+    "definitions_in_module": true,
+    "forbidden_statement": true,
+    "forbidden_void_type": true,
+    "generic_regex": true,
+    "invalid_date_literal": true,
+    "literal_exceeds_target": true,
+    "modify_key_only_table": true,
+    "no_exclamation_escape": true,
+    "no_macros": true,
+    "prefer_inline_cast": true,
+    "prefer_insert_into_table": true,
+    "sy_tabix_after_read": true,
+    "try_cast_empty_catch": true,
+    "unnecessary_continue": true
   }
 }
