@@ -10,12 +10,13 @@ name: ci
 #   abap2ui5lint  the released-API check of the abap2UI5-linter
 #                 (abap2ui5lint.jsonc, allClasses) - without the render gate,
 #                 this repository builds no view
+#   rename        the namespace rename (npm run rename), the Gateway objects
+#                 included - see AGENTS.md "Namespace rename"
 #
 # The default branch is `standard`, not main. No ABAP Cloud lint: Gateway
-# (/IWBEP/) does not exist on ABAP Cloud (AGENTS.md, CI). No ABAP Unit tests
-# and no namespace rename (abaplint cannot rename the Gateway objects). The
-# core is resolved from its main branch with no version pin: the weekly run
-# notices an upstream rename while no pull request is open.
+# (/IWBEP/) does not exist on ABAP Cloud (AGENTS.md, CI). No ABAP Unit tests.
+# The core is resolved from its main branch with no version pin: the weekly
+# run notices an upstream rename while no pull request is open.
 
 on:
   push:
@@ -47,4 +48,5 @@ jobs:
       abaplint: '["./abaplint.jsonc"]'
       npm-scripts: '["check:702"]'
       abap2ui5lint-render: false
+      rename: true
       canary: ${{ github.event_name == 'schedule' }}
