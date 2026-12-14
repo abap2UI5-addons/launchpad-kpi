@@ -1,4 +1,4 @@
-CLASS /z2ui5/cl_lp_kpi_hello_world DEFINITION
+CLASS /z2ui5/cl_lp_kpi_hello DEFINITION
   PUBLIC
   FINAL
   CREATE PUBLIC .
@@ -12,18 +12,18 @@ ENDCLASS.
 
 
 
-CLASS /z2ui5/cl_lp_kpi_hello_world IMPLEMENTATION.
+CLASS /z2ui5/cl_lp_kpi_hello IMPLEMENTATION.
 
 
   METHOD /z2ui5/if_lp_kpi~count.
 
     "way1 - simple version, just use the classname
-    "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello_world'
+    "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello'
     result = 12.
 
 
     "way2 - use the importing parameter for different calculations and results
-    "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello_world' and FILTER eq '{ "PROP1" : "B", "PROP2" : "VAL2" }'
+    "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello' and FILTER eq '{ "PROP1" : "B", "PROP2" : "VAL2" }'
     TRY.
         DATA lr_val TYPE REF TO data.
         /ui2/cl_json=>deserialize(
