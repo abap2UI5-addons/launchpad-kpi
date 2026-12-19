@@ -23,6 +23,10 @@ CLASS /z2ui5/cl_lp_kpi_hello IMPLEMENTATION.
     "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello'
     result = 12.
 
+    " no FILTER condition in the request - nothing to parse
+    IF filter IS INITIAL.
+      RETURN.
+    ENDIF.
 
     "way2 - use the importing parameter for different calculations and results
     "https://<<system>>/sap/opu/odata/sap/Z2UI5_PROXY_KPI_SRV/ENTITYCollection/$count?$filter=CLASS eq 'z2ui5_cl_lp_kpi_hello' and FILTER eq '{ "PROP1" : "B", "PROP2" : "VAL2" }'
