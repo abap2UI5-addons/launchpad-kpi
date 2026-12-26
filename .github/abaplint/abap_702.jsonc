@@ -27,6 +27,8 @@
     "downport": {
       "tableExpressionNotFound": "ASSERT 1 = 0."
     },
+    // the downport can leave blanks at a line end
+    "whitespace_end": true,
     "begin_end_names": true,
     "check_ddic": true,
     "check_include": true,
