@@ -25,7 +25,7 @@
   "homepage": "https://github.com/abap2UI5-addons/launchpad-kpi#readme",
   "devDependencies": {
     "@abap2ui5/linter": "^0.13.2",
-    "@abaplint/cli": "^2.120.154"
+    "@abaplint/cli": "^2.120.155"
   },
   "engines": {
     "node": ">=22"
